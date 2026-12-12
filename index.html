@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .choices {
+            margin: 30px;
+        }
+
+        button {
+            padding: 18px 25px;
+            margin: 10px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            font-size: 24px;
+            margin-top: 30px;
+        }
+
+        #score {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Rock Paper Scissors</h1>
+
+    <h2>Choose Your Move!</h2>
+
+    <div class="choices">
+        <button onclick="playGame('Rock')">🪨 Rock</button>
+
+        <button onclick="playGame('Paper')">📄 Paper</button>
+
+        <button onclick="playGame('Scissors')">✂️ Scissors</button>
+    </div>
+
+    <h2 id="result">Let's Play!</h2>
+
+    <div id="score">
+        You: 0 | Computer: 0
+    </div>
+
+    <script>
+
+        let userScore = 0;
+        let computerScore = 0;
+
+        function playGame(userChoice) {
+
+            const choices = ["Rock", "Paper", "Scissors"];
+
+            const computerChoice =
+                choices[Math.floor(Math.random() * 3)];
+
+            let result;
+
+            if (userChoice === computerChoice) {
+
+                result = "It's a Draw!";
+
+            } else if (
+                (userChoice === "Rock" && computerChoice === "Scissors") ||
+                (userChoice === "Paper" && computerChoice === "Rock") ||
+                (userChoice === "Scissors" && computerChoice === "Paper")
+            ) {
+
+                result = "You Win!";
+                userScore++;
+
+            } else {
+
+                result = "Computer Wins!";
+                computerScore++;
+
+            }
+
+            document.getElementById("result").innerHTML =
+                "You: " + userChoice +
+                " | Computer: " + computerChoice +
+                "<br>" + result;
+
+            document.getElementById("score").innerHTML =
+                "You: " + userScore +
+                " | Computer: " + computerScore;
+        }
+
+    </script>
+
+</body>
+</html>
